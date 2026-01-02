@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>RéviSmart – Professeur numérique intelligent</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RéviSmart, plateforme intelligente de révision et d'apprentissage pour collégiens, lycéens, étudiants et curieux." />
+
+  <!-- Palette & fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- MathJax pour les formules -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(","\\)"]],
+        displayMath: [["\\[","\\]"]]
+      },
+      svg: { fontCache: "global" }
+    };
+  </script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+  </script>
+
+  <style>
+    :root {
+      --blue: #6DD5ED;
+      --blue-soft: #87CEEB;
+      --white: #FFFFFF;
+      --offwhite: #F8F9FA;
+      --violet: #E6D7F0;
+      --mint: #B2F2BB;
+      --rose: #FFB6D9;
+      --grey: #A0AEC0;
+      --text-main: #1A202C;
+      --bg-gradient: linear-gradient(135deg, #6DD5ED, #E6D7F0);
+      --shadow-soft: 0 18px 35px rgba(15, 23, 42, 0.18);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #FFFFFF 0, #F8F9FA 40%, #E6D7F0 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Layout général */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 16px;
+      background: var(--bg-gradient);
+    }
+
+    .app-inner {
+      background: rgba(248, 249, 250, 0.98);
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-width: 1280px;
+      margin: 0 auto;
+      height: calc(100vh - 32px);
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(160, 174, 192, 0.4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 20% 0, #FFFFFF, #6DD5ED);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #1A202C;
+      box-shadow: 0 8px 18px rgba(109, 213, 237, 0.6);
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-title span {
+      font-size: 0.75rem;
+      color: var(--grey);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    nav a {
+      font-size: 0.85rem;
+      text-decoration: none;
+      color: var(--grey);
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+      background: rgba(134, 206, 235, 0.15);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      border: none;
+      background: linear-gradient(135deg, #6DD5ED, #E6D7F0);
+      color: #1A202C;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(109, 213, 237, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 10px 22px rgba(109, 213, 237, 0.65);
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(230, 215, 240, 0.6);
+      border: 1px solid rgba(160, 174, 192, 0.4);
+      font-size: 0.8rem;
+    }
+
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FFB6D9, #6DD5ED);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #1A202C;
+      font-size: 0.8rem;
+    }
+
+    /* CONTENU PRINCIPAL */
+    .main-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1.7fr) 280px;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    /* SIDEBAR GAUCHE */
+    .sidebar-left {
+      border-right: 1px solid rgba(160, 174, 192, 0.35);
+      background: linear-gradient(160deg, rgba(230, 215, 240, 0.95), rgba(248, 249, 250, 0.9));
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--grey);
+      margin-bottom: 4px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(160, 174, 192, 0.5);
+      font-size: 0.75rem;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pill:hover {
+      background: rgba(135, 206, 235, 0.15);
+      border-color: var(--blue-soft);
+    }
+
+    .pill.pill-active {
+      background: linear-gradient(135deg, #6DD5ED, #E6D7F0);
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(109, 213, 237, 0.6);
+      font-weight: 600;
+    }
+
+    .card {
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(160, 174, 192, 0.35);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(178, 242, 187, 0.7);
+      color: #22543D;
+    }
+
+    .badge-weak {
+      background: rgba(255, 182, 217, 0.7);
+      color: #702459;
+    }
+
+    .small-label {
+      font-size: 0.72rem;
+      color: var(--grey);
+    }
+
+    /* ZONE PRINCIPALE CHAT */
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: radial-gradient(circle at top, #FFFFFF, #F8F9FA 45%, #E6D7F0 100%);
+    }
+
+    .chat-intro {
+      padding: 14px 18px 6px;
+      border-bottom: 1px solid rgba(160, 174, 192, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chat-intro h2 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .chat-intro p {
+      font-size: 0.8rem;
+      color: var(--grey);
+    }
+
+    .chat-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(135, 206, 235, 0.16);
+      color: #2B6CB0;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 14px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-message {
+      max-width: 80%;
+      padding: 10px 12px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+      animation: fadeInUp 0.2s ease-out;
+    }
+
+    .chat-message.system {
+      align-self: center;
+      background: rgba(230, 215, 240, 0.4);
+      color: var(--grey);
+      border-radius: 999px;
+      padding-inline: 14px;
+    }
+
+    .chat-message.ai {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(160, 174, 192, 0.4);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-message.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #6DD5ED, #E6D7F0);
+      border-bottom-right-radius: 4px;
+      color: #1A202C;
+    }
+
+    .chat-meta {
+      font-size: 0.7rem;
+      color: var(--grey);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chip-level {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(178, 242, 187, 0.8);
+      color: #22543D;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip-mode {
+      background: rgba(255, 182, 217, 0.8);
+      color: #702459;
+    }
+
+    /* INPUT */
+    .chat-input-wrapper {
+      border-top: 1px solid rgba(160, 174, 192, 0.25);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .chat-input-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      border-radius: var(--radius-pill);
+      padding: 6px 10px;
+      background: rgba(248, 249, 250, 0.95);
+      border: 1px solid rgba(160, 174, 192, 0.45);
+    }
+
+    .chat-textarea {
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.85rem;
+      max-height: 80px;
+    }
+
+    .chat-send-btn {
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: linear-gradient(135deg, #6DD5ED, #E6D7F0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 16px rgba(109, 213, 237, 0.7);
+      transition: 0.15s;
+    }
+
+    .chat-send-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(109, 213, 237, 0.85);
+    }
+
+    .chat-hints {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.7rem;
+      color: var(--grey);
+    }
+
+    .chat-hints span {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(230, 215, 240, 0.4);
+    }
+
+    /* SIDEBAR DROITE */
+    .sidebar-right {
+      border-left: 1px solid rgba(160, 174, 192, 0.35);
+      background: linear-gradient(200deg, rgba(248, 249, 250, 0.96), rgba(230, 215, 240, 0.95));
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .upload-zone {
+      border-radius: var(--radius-lg);
+      border: 2px dashed rgba(160, 174, 192, 0.8);
+      padding: 14px 10px;
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--grey);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .upload-zone.drag-over {
+      border-color: var(--blue-soft);
+      background: rgba(134, 206, 235, 0.12);
+      box-shadow: 0 0 0 2px rgba(134, 206, 235, 0.35);
+    }
+
+    .upload-zone-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0, #FFFFFF, #6DD5ED);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1A202C;
+      box-shadow: 0 8px 18px rgba(109, 213, 237, 0.6);
+      font-size: 18px;
+    }
+
+    .upload-zone strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .upload-zone small {
+      font-size: 0.72rem;
+    }
+
+    .upload-meta {
+      font-size: 0.72rem;
+      color: var(--grey);
+      line-height: 1.3;
+    }
+
+    .upload-list {
+      font-size: 0.75rem;
+      max-height: 120px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .upload-item {
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: rgba(248, 249, 250, 0.96);
+      border: 1px solid rgba(160, 174, 192, 0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .upload-item button {
+      border: none;
+      background: transparent;
+      font-size: 0.75rem;
+      color: #E53E3E;
+      cursor: pointer;
+    }
+
+    .security-card {
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .security-card ul {
+      padding-left: 16px;
+      margin-top: 4px;
+    }
+
+    .security-card li {
+      margin-bottom: 2px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 20px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #CBD5E0;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #6DD5ED;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    /* FOOTER */
+    footer {
+      font-size: 0.75rem;
+      padding: 6px 18px 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid rgba(160, 174, 192, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    footer a {
+      color: var(--grey);
+      text-decoration: none;
+      margin-right: 8px;
+      font-size: 0.75rem;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .main-layout {
+        grid-template-columns: 220px minmax(0, 1.7fr);
+      }
+      .sidebar-right {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-inner {
+        height: auto;
+      }
+      .main-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar-left {
+        display: none;
+      }
+      header {
+        padding-inline: 14px;
+      }
+      .brand-title h1 {
+        font-size: 1rem;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-inner">
+      <header>
+        <div class="brand">
+          <div class="brand-logo">R</div>
+          <div class="brand-title">
+            <h1>RéviSmart</h1>
+            <span>Compagnon d'études intelligent</span>
+          </div>
+        </div>
+
+        <nav>
+          <a href="#">Fonctionnalités</a>
+          <a href="#">Matières</a>
+          <a href="#">Sécurité</a>
+          <a href="#">Premium</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="btn-primary" id="btn-start">Commencer une révision</button>
+          <div class="user-pill">
+            <div class="user-avatar">U</div>
+            <span>Niveau adaptatif</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <!-- Sidebar gauche -->
+        <aside class="sidebar-left">
+          <div>
+            <div class="section-title">Domaines</div>
+            <div class="pill-group" id="subjects-pills">
+              <button class="pill pill-active" data-subject="maths">Mathématiques</button>
+              <button class="pill" data-subject="physique">Physique-Chimie</button>
+              <button class="pill" data-subject="svt">Biologie / SVT</button>
+              <button class="pill" data-subject="histoire">Histoire-Géo</button>
+              <button class="pill" data-subject="langues">Langues</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-title">Niveau</div>
+            <div class="pill-group" id="level-pills">
+              <button class="pill" data-level="primaire">Primaire</button>
+              <button class="pill" data-level="college">Collège</button>
+              <button class="pill pill-active" data-level="lycee">Lycée</button>
+              <button class="pill" data-level="universite">Université</button>
+              <button class="pill" data-level="recherche">Recherche</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <strong>Vue d'ensemble de ta maîtrise</strong>
+            <div class="progress-badges">
+              <span class="badge">Analyse ✓</span>
+              <span class="badge">Probabilités ✓</span>
+              <span class="badge-weak">Thermodynamique à renforcer</span>
+              <span class="badge-weak">Géopolitique à revoir</span>
+            </div>
+            <span class="small-label">RéviSmart adapte les explications, les exercices et le niveau de détail à ton profil.</span>
+          </div>
+
+          <div class="card">
+            <strong>Modes d'explication</strong>
+            <span class="small-label">Choisis le niveau d'approfondissement dans le chat :</span>
+            <div class="pill-group" id="mode-pills">
+              <button class="pill pill-active" data-mode="basique">Basique</button>
+              <button class="pill" data-mode="intermediaire">Intermédiaire</button>
+              <button class="pill" data-mode="expert">Expert</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <strong>Rendu mathématique LaTeX</strong>
+            <span class="small-label">
+              Tape par exemple : ( f(x) = x^2 + 2x + 1 ) ou (int_0^1 x^2 dx), RéviSmart l'affichera proprement.
+            </span>
+          </div>
+        </aside>
+
+        <!-- Panneau Chat -->
+        <section class="chat-panel">
+          <div class="chat-intro">
+            <h2>Ton professeur numérique RéviSmart</h2>
+            <p>
+              Pose une question, importe un exercice ou demande une explication étape par étape.
+              Le langage, la difficulté et la profondeur s'adaptent automatiquement à ton niveau.
+            </p>
+            <div class="chat-tags">
+              <span class="tag">Explications multi-niveaux</span>
+              <span class="tag">Maths, Physique, SVT</span>
+              <span class="tag">Langues & rédaction</span>
+              <span class="tag">Correction de devoirs</span>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-message system">
+              RéviSmart est prêt. Choisis une matière et un niveau, puis pose ta première question ou clique sur une suggestion.
+            </div>
+
+            <div class="chat-message ai">
+              <div>
+                <strong>Bienvenue sur RéviSmart 👋</strong><br />
+                Tu peux par exemple me demander :<br />
+                • « Explique-moi la dérivée de ( e^x ) niveau lycée »<br />
+                • « Corrige ce texte en français »<br />
+                • « Aide-moi à analyser cette consigne d'exercice en PDF »
+              </div>
+              <div class="chat-meta">
+                <span>Assistant IA – Pédagogie bienveillante</span>
+                <span>Réponses structurées · Exercices personnalisés</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-wrapper">
+            <div class="chat-input-row">
+              <textarea
+                id="chat-input"
+                class="chat-textarea"
+                rows="1"
+                placeholder="Pose une question (ex : Explique-moi la loi des gaz parfaits niveau bac, avec un exemple)…"
+              ></textarea>
+              <button class="chat-send-btn" id="chat-send" aria-label="Envoyer">
+                ➤
+              </button>
+            </div>
+            <div class="chat-hints">
+              <span>Astuce : ajoute « niveau collège / lycée / expert » dans ta question.</span>
+              <span>Clique sur une matière à gauche pour guider l'IA.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sidebar droite -->
+        <aside class="sidebar-right">
+          <div class="section-title">Fichiers & ressources</div>
+
+          <div class="upload-zone" id="upload-zone">
+            <div class="upload-zone-icon">📁</div>
+            <div>
+              <strong>Dépose ou choisis un fichier</strong>
+              <small>PDF, DOCX, images, vidéos, ZIP/RAR</small>
+            </div>
+            <div style="font-size:0.72rem;">
+              RéviSmart te demandera toujours ton accord avant d'analyser le fichier.
+            </div>
+            <input type="file" id="file-input" multiple style="display:none;" />
+          </div>
+
+          <div class="upload-meta">
+            Utilisation typique :
+            <ul>
+              <li>Extraire le texte d'un PDF ou d'une image scannée.</li>
+              <li>Analyser un énoncé de maths ou un devoir.</li>
+              <li>Proposer des corrections de rédaction ou des explications ciblées.</li>
+            </ul>
+          </div>
+
+          <div class="upload-list" id="upload-list">
+            <!-- Fichiers listés ici -->
+          </div>
+
+          <div class="card security-card">
+            <strong>Confidentialité & sécurité</strong>
+            <span>• Fichiers traités de façon sécurisée et confidentielle.</span>
+            <span>• Tu peux supprimer à tout moment les ressources que tu as importées.</span>
+            <span class="small-label">
+              Avant toute analyse, RéviSmart te demande une autorisation explicite et précise ce qui sera fait avec ton fichier.
+            </span>
+          </div>
+
+          <div class="card">
+            <div class="toggle-row">
+              <span>Afficher les suggestions d'exercices</span>
+              <label class="switch">
+                <input type="checkbox" id="toggle-suggestions" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <span class="small-label">
+              En mode activé, RéviSmart te propose des quiz et des exercices personnalisés selon ton niveau.
+            </span>
+          </div>
+
+          <div class="card">
+            <strong>Tableau de bord (aperçu)</strong>
+            <span class="small-label">À venir : progression par matière, temps de révision, courbes d'évolution, recommandations ciblées.</span>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <div>
+          <a href="#">Mentions légales</a>
+          <a href="#">Politique de confidentialité</a>
+          <a href="#">Conditions d'utilisation</a>
+        </div>
+        <div>
+          RéviSmart — Professeur numérique intelligent · LaTeX/MathJax pour les formules.
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // État simple
+    const state = {
+      subject: "maths",
+      level: "lycee",
+      mode: "basique",
+      files: [],
+      suggestionsEnabled: true
+    };
+
+    const messagesEl = document.getElementById("chat-messages");
+    const inputEl = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("chat-send");
+    const startBtn = document.getElementById("btn-start");
+
+    // Helpers UI
+    function scrollToBottom() {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function addMessage(content, role = "ai") {
+      const wrapper = document.createElement("div");
+      wrapper.className = "chat-message " + role;
+      wrapper.innerHTML = content;
+      messagesEl.appendChild(wrapper);
+      // Re-rendu MathJax
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise([wrapper]).then(scrollToBottom);
+      } else {
+        scrollToBottom();
+      }
+    }
+
+    // Simulation de réponses IA suivant matière / niveau / mode
+    function generateAIResponse(prompt) {
+      const subject = state.subject;
+      const level = state.level;
+      const mode = state.mode;
+
+      let intro = "";
+      if (level === "primaire") intro = "On va rester très simple et imagé : ";
+      else if (level === "college") intro = "On va raisonner avec les bases du collège : ";
+      else if (level === "lycee") intro = "Réponse niveau lycée, avec les détails importants : ";
+      else if (level === "universite") intro = "Réponse de niveau universitaire : ";
+      else intro = "Réponse de niveau avancé / chercheur : ";
+
+      let body = "";
+      if (subject === "maths") {
+        body =
+          "En mathématiques, on peut par exemple illustrer ton sujet avec une fonction simple. " +
+          "Par exemple, la dérivée de ( f(x) = x^2 ) est ( f'(x) = 2x ), ce qui signifie que la pente de la courbe augmente linéairement avec ( x ).";
+      } else if (subject === "physique") {
+        body =
+          "En physique, on peut s'appuyer sur une loi fondamentale. Par exemple, la deuxième loi de Newton s'écrit ( \\vec{F} = m \\vec{a} ), " +
+          "ce qui relie la force résultante, la masse et l'accélération d'un solide.";
+      } else if (subject === "svt") {
+        body =
+          "En biologie, on peut partir de la cellule : c'est l'unité de base du vivant. L'ADN, contenu dans le noyau (pour les cellules eucaryotes), " +
+          "porte l'information génétique sous forme de séquence de nucléotides.";
+      } else if (subject === "histoire") {
+        body =
+          "En histoire-géographie, il faut toujours replacer les événements dans leur contexte. On repère la période (Antiquité, Moyen Âge, etc.), " +
+          "les acteurs principaux, les causes profondes et les conséquences à long terme.";
+      } else if (subject === "langues") {
+        body =
+          "En langues, l'idée est de combiner grammaire, vocabulaire et contexte. On peut corriger ton texte, expliquer les règles (temps, accord, structure) " +
+          "et proposer des reformulations plus naturelles en français, anglais, allemand ou espagnol.";
+      }
+
+      let depth = "";
+      if (mode === "basique") {
+        depth = " Ensuite, si tu le souhaites, je peux détailler pas à pas avec des exemples très concrets.";
+      } else if (mode === "intermediaire") {
+        depth = " On peut ensuite approfondir avec des nuances, des cas particuliers et quelques exercices d'entraînement.";
+      } else {
+        depth =
+          " On peut ensuite aller plus loin : démonstrations, liens avec d'autres chapitres, et mise en perspective avec des notions plus avancées.";
+      }
+
+      const meta =
+        `<div class="chat-meta">
+          <span>Niveau : ${level} · Mode : ${mode}</span>
+          <span>Matière : ${subject}</span>
+        </div>`;
+
+      return `<div>${intro}${body}${depth}</div>${meta}`;
+    }
+
+    // Envoi message
+    function handleSend() {
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      // Message utilisateur
+      addMessage(text.replace(/
+/g, "<br />"), "user");
+      inputEl.value = "";
+      inputEl.style.height = "auto";
+
+      // Simulation d'attente
+      setTimeout(() => {
+        const aiContent = generateAIResponse(text);
+        addMessage(aiContent, "ai");
+      }, 400);
+    }
+
+    sendBtn.addEventListener("click", handleSend);
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        handleSend();
+      }
+    });
+
+    inputEl.addEventListener("input", () => {
+      inputEl.style.height = "auto";
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 80) + "px";
+    });
+
+    startBtn.addEventListener("click", () => {
+      inputEl.focus();
+      addMessage(
+        `<div>Commençons ta révision. Dis-moi simplement ce que tu veux travailler (matière + chapitre) ou colle directement une consigne d'exercice.</div>`,
+        "ai"
+      );
+    });
+
+    // Sélection matière / niveau / mode
+    function setupPills(groupId, stateKey) {
+      const container = document.getElementById(groupId);
+      container.addEventListener("click", (e) => {
+        const btn = e.target.closest(".pill");
+        if (!btn) return;
+        container.querySelectorAll(".pill").forEach((b) => b.classList.remove("pill-active"));
+        btn.classList.add("pill-active");
+        state[stateKey] = btn.dataset[stateKey];
+        addMessage(
+          `<div>Très bien, je me cale sur <strong>${state[stateKey]}</strong> pour adapter mes explications.</div>`,
+          "ai"
+        );
+      });
+    }
+
+    setupPills("subjects-pills", "subject");
+    setupPills("level-pills", "level");
+    setupPills("mode-pills", "mode");
+
+    // Upload fichiers
+    const uploadZone = document.getElementById("upload-zone");
+    const fileInput = document.getElementById("file-input");
+    const uploadList = document.getElementById("upload-list");
+
+    function refreshFileList() {
+      uploadList.innerHTML = "";
+      state.files.forEach((file, index) => {
+        const div = document.createElement("div");
+        div.className = "upload-item";
+        div.innerHTML = `
+          <span>${file.name} <span style="color:${file.color};">(${file.info})</span></span>
+          <button data-index="${index}">Supprimer</button>
+        `;
+        uploadList.appendChild(div);
+      });
+    }
+
+    function handleFiles(files) {
+      const accepted = [];
+      const rejected = [];
+
+      for (const file of files) {
+        const ext = file.name.split(".").pop().toLowerCase();
+        const acceptedExt = ["pdf", "docx", "txt", "png", "jpg", "jpeg", "gif", "mp4", "webm", "ogg", "zip", "rar"];
+        if (acceptedExt.includes(ext)) {
+          accepted.push(file);
+        } else {
+          rejected.push(file);
+        }
+      }
+
+      if (accepted.length > 0) {
+        addMessage(
+          `<div>Souhaites-tu que j'analyse ces fichiers (contenu, consignes, corrections) ? ` +
+          `<br/><small>Je peux extraire le texte, repérer les consignes importantes et générer des explications ciblées.</small></div>`,
+          "ai"
+        );
+        accepted.forEach((f) => {
+          state.files.push({
+            name: f.name,
+            size: f.size,
+            info: "prêt pour analyse",
+            color: "#38A169"
+          });
+        });
+      }
+
+      if (rejected.length > 0) {
+        addMessage(
+          `<div>Certains fichiers n'ont pas été acceptés (format non supporté) : ${rejected
+            .map((f) => f.name)
+            .join(", ")}. Formats compatibles : PDF, DOCX, TXT, PNG, JPG, GIF, MP4, WebM, OGG, ZIP, RAR.</div>`,
+          "ai"
+        );
+      }
+
+      refreshFileList();
+    }
+
+    uploadZone.addEventListener("click", () => fileInput.click());
+
+    uploadZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadZone.classList.add("drag-over");
+    });
+
+    uploadZone.addEventListener("dragleave", (e) => {
+      e.preventDefault();
+      uploadZone.classList.remove("drag-over");
+    });
+
+    uploadZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadZone.classList.remove("drag-over");
+      if (!e.dataTransfer.files || e.dataTransfer.files.length === 0) return;
+      handleFiles(e.dataTransfer.files);
+    });
+
+    fileInput.addEventListener("change", (e) => {
+      if (!e.target.files || e.target.files.length === 0) return;
+      handleFiles(e.target.files);
+      fileInput.value = "";
+    });
+
+    uploadList.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const index = parseInt(btn.dataset.index, 10);
+      state.files.splice(index, 1);
+      refreshFileList();
+      addMessage(`<div>Le fichier sélectionné a été supprimé de ton espace de travail.</div>`, "ai");
+    });
+
+    // Suggestions toggle
+    const toggleSuggestions = document.getElementById("toggle-suggestions");
+    toggleSuggestions.addEventListener("change", (e) => {
+      state.suggestionsEnabled = e.target.checked;
+      if (state.suggestionsEnabled) {
+        addMessage(
+          `<div>Le mode <strong>Quiz & exercices personnalisés</strong> est activé. Je pourrai te proposer des questions d'entraînement après chaque explication.</div>`,
+          "ai"
+        );
+      } else {
+        addMessage(
+          `<div>Le mode suggestions d'exercices est désactivé. Je me concentre sur les explications et la correction.</div>`,
+          "ai"
+        );
+      }
+    });
+  </script>
+</body>
+</html>
